@@ -1,0 +1,20 @@
+---
+description: STRICT — push mt5-web to angelsky1228 and rvchauhan99 every time
+alwaysApply: true
+---
+
+# mt5-web dual GitHub push (STRICT)
+
+Remotes:
+
+- `origin` → `https://github.com/angelsky1228/mt5-web.git`
+- `rvchauhan99` → `https://github.com/rvchauhan99/mt5-web.git`
+
+When the user asks to push (or “commit and push”):
+
+1. Push the same branch to **both** remotes.
+2. Use `scripts/push-both.sh` (or equivalent) so each remote authenticates as the correct `gh` user (`angelsky1228` for `origin`, `rvchauhan99` for `rvchauhan99`).
+3. Confirm both remote HEADs equal local `HEAD` before Done.
+4. One-remote success is a **Fail** until the other is synced.
+
+Never drop a remote or push only one side.
