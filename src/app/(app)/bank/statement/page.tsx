@@ -30,6 +30,7 @@ import { formControlFocus } from "@/lib/formControlClasses";
 import { useFormatMoney } from "@/hooks/useFormatMoney";
 import { formatMoney, formatScaledMoney } from "@/lib/formatMoney";
 import { FxCurrencyRateCell, FxOperatedAmountCell } from "@/components/common/FxDisplayCells";
+import { CopyableTruncatedText } from "@/components/common/CopyableTruncatedText";
 import { bankDisplayLabel } from "@/lib/constants/bankMethods";
 import {
   currentDateTimeLocalValue,
@@ -566,7 +567,11 @@ export default function BankStatementPage() {
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-medium text-slate-800">{r.label}</div>
-                        {r.utr && <div className="text-[10px] text-slate-400 font-mono mt-0.5">Reference Number: {r.utr}</div>}
+                        {r.utr ? (
+                          <div className="mt-0.5">
+                            <CopyableTruncatedText value={r.utr} prefix="Reference Number:" maxWidthClass="max-w-[160px]" />
+                          </div>
+                        ) : null}
                         {r.bonusMemo && r.bonusMemo > 0 && (r.kind === "deposit" || r.kind === "withdrawal") && (
                           <div className="mt-1 text-[10px] text-amber-600 italic bg-amber-50 px-1.5 py-0.5 rounded inline-block">
                             * Memo: {formatAmount(r.bonusMemo)} bonus {r.kind === "deposit" ? "given" : "reversed"} (Not in bank)

@@ -22,6 +22,7 @@ import type { ExchangeStatementEntryType, ExchangeStatementResponse } from "@/ty
 import { useFormatMoney } from "@/hooks/useFormatMoney";
 import { formatScaledMoney } from "@/lib/formatMoney";
 import { formatDateTimeForUser } from "@/lib/userTimezone";
+import { CopyableTruncatedText } from "@/components/common/CopyableTruncatedText";
 
 export function ExchangeStatementClient() {
   const { platformCurrency } = useFormatMoney();
@@ -367,7 +368,11 @@ export function ExchangeStatementClient() {
                       </td>
                       <td className="py-3 px-4">
                         <div className="font-medium text-slate-800">{row.label}</div>
-                        {row.utr ? <div className="text-[10px] text-slate-400 font-mono mt-0.5">Reference Number: {row.utr}</div> : null}
+                        {row.utr ? (
+                          <div className="mt-0.5">
+                            <CopyableTruncatedText value={row.utr} prefix="Reference Number:" maxWidthClass="max-w-[160px]" />
+                          </div>
+                        ) : null}
                         {row.remark ? <div className="text-[10px] text-slate-500 mt-0.5">Remark: {row.remark}</div> : null}
                         {row.bonusMemo && row.bonusMemo > 0 ? (
                           <div className="mt-1 text-[10px] text-amber-600 italic bg-amber-50 px-1.5 py-0.5 rounded inline-block">

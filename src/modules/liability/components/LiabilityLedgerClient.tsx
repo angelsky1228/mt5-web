@@ -36,6 +36,7 @@ import {
 import { useFormatMoney } from "@/hooks/useFormatMoney";
 import { formatMoney } from "@/lib/formatMoney";
 import { FxCurrencyRateCell, FxOperatedAmountCell } from "@/components/common/FxDisplayCells";
+import { CopyableTruncatedText } from "@/components/common/CopyableTruncatedText";
 import { DATE_PRESETS } from "@/modules/dashboard/components/DashboardFilterBar";
 import { cn } from "@/lib/cn";
 import { BRANDING } from "@/lib/constants/branding";
@@ -505,8 +506,8 @@ export function LiabilityLedgerClient() {
               <thead className="bg-slate-50 border-b border-slate-200 font-semibold text-slate-600 uppercase tracking-wider text-[10px]">
                 <tr>
                   <th className="py-3 px-4 w-[180px]">Date & Time</th>
-                  <th className="py-3 px-4">Type / Description</th>
-                  <th className="py-3 px-4">From / To</th>
+                  <th className="py-3 px-4 max-w-[200px]">Type / Description</th>
+                  <th className="py-3 px-4 max-w-[200px]">From / To</th>
                   <th className="py-3 px-4 text-right w-[120px]">Operated Amount</th>
                   <th className="py-3 px-4 w-[120px]">Currency / Rate</th>
                   <th className="py-3 px-4 text-right w-[120px]">Inward (DR)</th>
@@ -530,17 +531,23 @@ export function LiabilityLedgerClient() {
                       <td className="py-3 px-4 whitespace-nowrap text-slate-500">
                         {formatDateTimeForUser(r.at)}
                       </td>
-                      <td className="py-3 px-4">
+                      <td className="py-3 px-4 max-w-[200px]">
                         <div className="font-medium text-slate-800 capitalize">{r.entryType}</div>
-                        {r.referenceNo && <div className="text-[10px] text-slate-400 font-mono mt-0.5">Ref: {r.referenceNo}</div>}
-                        {r.remark && <div className="text-[10px] text-slate-500 italic mt-0.5">{r.remark}</div>}
+                        {r.referenceNo ? (
+                          <div className="mt-0.5">
+                            <CopyableTruncatedText value={r.referenceNo} prefix="Ref:" maxWidthClass="max-w-[140px]" />
+                          </div>
+                        ) : null}
+                        {r.remark && <div className="text-[10px] text-slate-500 italic mt-0.5 truncate max-w-[180px]" title={r.remark}>{r.remark}</div>}
                       </td>
-                      <td className="py-3 px-4">
-                         <div className="text-slate-600">
-                           <span className="text-[10px] text-slate-400">F:</span> {r.from}
+                      <td className="py-3 px-4 max-w-[200px]">
+                         <div className="flex items-center gap-1 text-slate-600">
+                           <span className="text-[10px] text-slate-400 shrink-0">F:</span>
+                           <CopyableTruncatedText value={r.from} maxWidthClass="max-w-[140px]" />
                          </div>
-                         <div className="text-slate-600">
-                           <span className="text-[10px] text-slate-400">T:</span> {r.to}
+                         <div className="flex items-center gap-1 text-slate-600 mt-0.5">
+                           <span className="text-[10px] text-slate-400 shrink-0">T:</span>
+                           <CopyableTruncatedText value={r.to} maxWidthClass="max-w-[140px]" />
                          </div>
                       </td>
                       <td className="py-3 px-4 text-right text-slate-700">
